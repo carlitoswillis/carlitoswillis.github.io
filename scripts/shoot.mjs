@@ -23,6 +23,7 @@ const port = Number(portArg);
 const ALL_PAGES = [
   ['index', '/'],
   ['working-memory', '/projects/working-memory/'],
+  ['bookwriter', '/projects/bookwriter/'],
   ['firehome', '/projects/firehome/'],
   ['termdeck', '/projects/termdeck/'],
   ['gloop', '/projects/gloop/'],
