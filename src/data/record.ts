@@ -39,11 +39,19 @@ export const featured: Featured[] = [
       { mark: 'tool', text: 'Experiment Simulator: any live variant, one click' },
     ],
   },
+  { slug: 'bookwriter' },
   { slug: 'firehome' },
-  { slug: 'termdeck' },
 ];
 
 export const second: Second[] = [
+  {
+    slug: 'termdeck',
+    thumb: {
+      src: '/media/termdeck-thumb.png',
+      alt: 'Termdeck on a phone, demo mode: a terminal session showing a build’s output.',
+      position: 'center top',
+    },
+  },
   {
     slug: 'ableton-library',
     thumb: {
