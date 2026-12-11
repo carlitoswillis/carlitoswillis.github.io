@@ -1,147 +1,120 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { featured, second, ledger, pad } from '../data/record';
+import { IDENTITY, AVAILABILITY } from '../data/identity';
 
-const projects = (await getCollection('projects'))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
+const all = await getCollection('projects');
+const bySlug = new Map(all.map((p) => [p.id, p]));
+const study = (slug: string): CollectionEntry<'projects'> => {
+  const p = bySlug.get(slug);
+  if (!p) throw new Error(`src/data/record.ts names "${slug}", but there is no case study by that name`);
+  return p;
+};
 
-const secondary = [
+const lead = featured.map((f) => ({ ...f, p: study(f.slug) }));
+const more = second.map((s) => ({ ...s, p: study(s.slug) }));
+
+/* Paid work first: a hiring manager should see it on the first screen. */
+const experience = [
   {
-    name: 'OP-1 Lab',
-    tech: 'Blackfin assembly, Python, GNU bfin toolchain, op1repacker',
-    blurb:
-      'Mapping the closed Blackfin firmware of the original OP-1 synthesizer to see how it works, then writing an oscillator in assembly that runs on the hardware itself — every modification byte-verified before flashing, so the stock firmware can always be restored. The firmware work stays in a private repo; the write-up is the public artifact.',
-    links: [{ label: 'write-up', href: '/projects/op1-lab/' }],
+    dates: 'Oct 2021 – Oct 2023',
+    org: 'Gusto',
+    role: 'Growth engineer, Funnel Optimization team',
+    link: { label: 'experiments write-up', href: '/projects/experiments/' },
   },
   {
-    name: 'Growth experiments',
-    tech: 'React, TypeScript, Rails, GraphQL, Optimizely, Amplitude',
-    blurb:
-      'Two years building A/B tests on a growth team — the path from first visit to signup, most of which lost or came back flat, as experiments do. The write-up covers a few I owned and the tooling I built along the way, including a simulator that let anyone view the site in any live variant with one click.',
-    links: [{ label: 'write-up', href: '/projects/experiments/' }],
-  },
-  {
-    name: 'armak.tech',
-    tech: 'Vite, EJS, Vanilla JS, HTML Canvas',
-    blurb:
-      'Live production website for a Southern California low-voltage & networking firm. A static Vite + EJS build with hand-written Canvas animations — a mouse-reactive particle network and an animated SVG service-area map — lazy-loaded per viewport, a backend-less contact form, and WebP hero images that load early.',
-    links: [{ label: 'live site', href: 'https://armak.tech' }],
-  },
-  {
-    name: 'Incighder',
-    tech: 'Next.js, TypeScript, Python, MySQL, Gemini 2.5 Flash',
-    blurb:
-      'Artist-scouting tool built around one question that turned out to be the hard part: are these accounts actually the same artist? Search-backed discovery finds candidate profiles, Gemini verifies the ambiguous ones, and patient scraping (24-hour caches, jittered backoff) turns six platforms’ metrics into growth history and one traction score.',
-    links: [
-      { label: 'live site', href: 'https://incighder.vercel.app' },
-      { label: 'write-up', href: '/projects/incighder/' },
-    ],
-  },
-  {
-    name: 'Beatpack',
-    tech: 'Electron, React, Node.js, ffmpeg',
-    blurb:
-      'Started as scripts for my own music workflow, grew into a desktop app that automates the release grind for beat producers: stem zipping, MP3 encoding, cover-art overlay, and ffmpeg-driven video assembly. Dropping in a folder does the export work I used to do by hand.',
-    links: [{ label: 'repo', href: 'https://github.com/carlitoswillis/beatpack' }],
-  },
-  {
-    name: 'Expert',
-    tech: 'React, Node.js, Express, JSON store (MySQL optional), WASM OCR',
-    blurb:
-      'Personal-knowledge tool that makes everything you’ve read searchable by content: image-only scans are detected and run through a background WASM OCR pipeline, so even text-less PDFs join one searchable collection. Searching across sources is the next piece.',
-    links: [{ label: 'repo', href: 'https://github.com/carlitoswillis/expert' }],
-  },
-  {
-    name: 'Ezzy Shop',
-    tech: 'AWS EC2, Nginx, Redis, PostgreSQL, Node.js, Express, React, Docker',
-    blurb:
-      'Chased bottlenecks through the whole stack of an e-commerce product service — application, database schema, and infrastructure — with every change measured under load (K6, Loader.io).',
-    metrics: [
-      { value: '200 → 800', unit: 'req/s' },
-      { value: '230 → 70', unit: 'ms' },
-    ],
-    links: [],
-  },
-  {
-    name: 'Portboard',
-    tech: 'Node.js (zero dependencies)',
-    blurb:
-      'A single-file dashboard that lists a Mac’s listening ports as tappable links, so a phone on the same network or tailnet can jump straight into a local dev server. LAN-only, no hosted demo.',
-    links: [{ label: 'repo', href: 'https://github.com/carlitoswillis/portboard' }],
-  },
-  {
-    name: 'Delegate',
-    tech: 'Shell, Python',
-    blurb:
-      'A shell wrapper that hands a task to another model and keeps one readable transcript per run, with a terminal and web viewer for browsing runs and watching them live.',
-    links: [{ label: 'repo', href: 'https://github.com/carlitoswillis/delegate' }],
-  },
-  {
-    name: 'Termdeck',
-    tech: 'Python, iTerm2 Python API',
-    blurb:
-      'Mirrors iTerm2 sessions to a phone over Tailscale: read scrollback, type into a session, and share one read-only with a link.',
-    links: [{ label: 'repo', href: 'https://github.com/carlitoswillis/Termdeck' }],
-  },
-  {
-    name: 'Deckhand',
-    tech: 'Node.js',
-    blurb:
-      'Read-only collectors snapshot a Mac into files, with a small web UI and a local-model question box over the snapshot.',
-    links: [{ label: 'repo', href: 'https://github.com/carlitoswillis/deckhand' }],
+    dates: 'Nov 2023 – present',
+    org: 'Independent',
+    role: 'Software and data tools for the music industry',
   },
 ];
 
 /* The hero's measured fact is counted from the record itself, never asserted. */
-const entries = projects.length + secondary.length;
+const studies = [...lead, ...more].map((x) => x.p.data);
+const entries = studies.length + ledger.length;
 const withSource =
-  projects.filter((p) => p.data.repo).length +
-  secondary.filter((s) => s.links.some((l) => l.label === 'repo')).length;
+  studies.filter((d) => d.repo).length +
+  ledger.filter((s) => s.links.some((l) => l.label === 'repo')).length;
 const openNow =
-  projects.filter((p) => p.data.demo).length +
-  secondary.filter((s) => s.links.some((l) => l.label === 'live site')).length;
-
-const pad = (n: number) => String(n).padStart(2, '0');
+  studies.filter((d) => d.demo).length +
+  ledger.filter((s) => s.links.some((l) => l.label === 'live site')).length;
 
 /* Portrait screenshots sit at text measure; landscape stills fill the full
    evidence width. The shape of the picture decides, not a fixed cap. */
 const isPortrait = (g: { width: number; height: number }[]) =>
   g.every((x) => x.height > x.width);
+
+const external = (href: string) => href.startsWith('http');
 ---
 
 <Base
-  title="Carlitos Willis — Software Engineer"
-  description="Software engineer in Los Angeles. Projects that start with a question worth chasing — event sourcing, reverse-engineered synthesizer firmware, developer tools for music — each with working software, source code, or a technical write-up."
+  showRole={false}
+  title={`Carlitos Willis — ${IDENTITY}`}
+  description="Carlitos Willis, a full-stack engineer in Los Angeles who runs growth experiments end to end. Two years on a growth team at Gusto, independent work since 2023, and projects that each come with working software, source code, or a write-up."
 >
-  <!-- ========== HERO: one sentence, one measured fact ========== -->
+  <!-- ========== HERO: who, the voice line, the paid work ========== -->
   <section class="wrap">
     <div class="row pt-14 pb-16 sm:pt-20 sm:pb-24">
       <p class="idx hidden lg:block lg:self-end" aria-hidden="true">00</p>
       <div>
         <p class="mono small prompt text-steel">
-          <span class="text-signal">$</span> currently: rewinding a task board, indexing a decade
-          of Ableton sessions, building an audio analysis plugin
+          <span class="text-signal">$</span> currently: building a weekly watch list into my TV's
+          home screen, checking OP-1 firmware builds in an emulator, syncing a film log to the TV
+          every day
         </p>
-        <h1 class="display mt-6">I build systems that show their work.</h1>
+        <p class="identity mt-8">{IDENTITY}</p>
+        <h1 class="display mt-3">I build systems that show their work.</h1>
 
-        <div class="measure mt-10">
-          <p class="lede">
-            Most of my projects start with a question I can't let go. Lately that's led me to
-            event sourcing, reverse-engineering an old synthesizer, and building developer tools
-            for my own music workflow. Every project here includes working software, source code,
-            or a write-up of how it works.
-          </p>
-          <p class="small measure-small mt-5 text-steel">
-            Before that I did full-stack growth engineering at{' '}
-            <span class="font-semibold text-ink">Gusto</span>: nine A/B tests in six months, one
-            of which moved visit-to-lead conversion by <span class="fig">15.5%</span>.
-          </p>
+        <div class="hero-grid mt-10">
+          <div class="measure">
+            <p class="lede">
+              Most of my projects start with a question I can't let go. Lately that's meant a task
+              board that keeps its own history, a home screen for my TV, and a way to reach my
+              Mac's terminals from my phone. Every project here includes working software, source
+              code, or a write-up of how it works.
+            </p>
+            <p class="small measure-small mt-5 text-steel">
+              Before that I did full-stack growth engineering at{' '}
+              <span class="font-semibold text-ink">Gusto</span>: I owned nine A/B tests in six
+              months, the most on the team, while the team's visit-to-lead conversion rose{' '}
+              <span class="fig">15.5%</span> year over year.
+            </p>
+          </div>
+
+          <!-- EXPERIENCE: a short readout of the paid work, beside the prose -->
+          <aside class="jobs" aria-labelledby="jobs-h">
+            <h2 id="jobs-h" class="eyebrow">Experience</h2>
+            <dl class="mt-3">
+              {
+                experience.map((e) => (
+                  <div class="job">
+                    <dt class="mono text-steel uppercase">{e.dates}</dt>
+                    <dd class="mt-1">
+                      <span class="font-semibold">{e.org}</span>
+                      <span class="block text-steel">{e.role}</span>
+                      {e.link && (
+                        <span class="actions mt-2">
+                          <a href={e.link.href} class="link">
+                            {e.link.label}
+                          </a>
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                ))
+              }
+              <div class="job">
+                <dt class="mono text-steel uppercase">{AVAILABILITY.label}</dt>
+                <dd class="mt-1 font-semibold">{AVAILABILITY.text}</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
 
-        <div class="actions mt-8">
+        <div class="actions mt-10">
           <a href="#record" class="link">projects</a>
-          <a href="/resume/" class="link" target="_blank" rel="noopener noreferrer">resume</a>
+          <a href="/resume/" class="link">resume</a>
           <a
             href="https://github.com/carlitoswillis"
             class="link"
@@ -176,7 +149,7 @@ const isPortrait = (g: { width: number; height: number }[]) =>
     </div>
 
     {
-      projects.map((p, i) => (
+      lead.map(({ p, readout }, i) => (
         <article class="row border-t border-rule pt-6 pb-20">
           <!-- RAIL: index, status, domain — every fact in mono -->
           <div class="pb-4 lg:pb-0">
@@ -228,7 +201,8 @@ const isPortrait = (g: { width: number; height: number }[]) =>
             {p.data.gallery && (
               <div
                 class:list={[
-                  'mt-8 grid grid-cols-1 gap-5 md:grid-cols-2',
+                  'mt-8 grid grid-cols-1 gap-5',
+                  p.data.gallery.length > 1 && 'md:grid-cols-2',
                   isPortrait(p.data.gallery) && 'measure',
                 ]}
               >
@@ -246,6 +220,16 @@ const isPortrait = (g: { width: number; height: number }[]) =>
               </div>
             )}
             {p.data.galleryCaption && <p class="caption mt-3">{p.data.galleryCaption}</p>}
+            {readout && (
+              <dl class="readout mt-8">
+                {readout.map((r) => (
+                  <div>
+                    <dt class="mono text-steel uppercase">{r.mark}</dt>
+                    <dd class="small">{r.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             <p class="measure mt-8">{p.data.summary}</p>
 
@@ -256,13 +240,83 @@ const isPortrait = (g: { width: number; height: number }[]) =>
                 </a>
               )}
               <a href={`/projects/${p.id}/`} class="link">
-                case study
+                {p.data.repo || p.data.demo ? 'case study' : 'write-up'}
               </a>
               {p.data.repo && (
                 <a href={p.data.repo} class="link" target="_blank" rel="noopener noreferrer">
                   repo
                 </a>
               )}
+              {p.data.sourceNote && <span class="text-steel">{p.data.sourceNote}</span>}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+
+    <!-- ========== MORE PROJECTS: case studies at a smaller size ========== -->
+    <div class="row border-t border-rule pt-4 pb-8">
+      <p class="idx" aria-hidden="true">&nbsp;</p>
+      <div class="col">
+        <h2 class="eyebrow">More projects</h2>
+      </div>
+    </div>
+
+    {
+      more.map(({ p, thumb, plate }, i) => (
+        <article class="row border-t border-line pt-6 pb-12">
+          <div class="pb-3 lg:pb-0">
+            <p class="idx" aria-hidden="true">{pad(lead.length + i + 1)}</p>
+            <div class="mono mt-2 flex flex-wrap gap-x-4 lg:mt-6 lg:block lg:space-y-2">
+              <p class="font-medium text-ink uppercase">{p.data.status}</p>
+              <p class="text-steel uppercase">{p.data.domain.split('·')[0].trim()}</p>
+            </div>
+          </div>
+
+          <div class="col second">
+            <figure class="second-fig">
+              {thumb ? (
+                <img
+                  src={thumb.src}
+                  alt={thumb.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="evidence thumb"
+                  style={thumb.position ? `object-position: ${thumb.position}` : undefined}
+                />
+              ) : (
+                <div class="evidence thumb plate" aria-hidden="true">
+                  {plate?.map((line) => <p class="mono">{line}</p>)}
+                </div>
+              )}
+            </figure>
+
+            <div>
+              <h3 class="section-h">
+                <a href={`/projects/${p.id}/`} class="title-link">
+                  {p.data.title}
+                </a>
+              </h3>
+              <p class="mono mt-2 text-steel">
+                {p.data.statusDetail} · {p.data.stack.join(' · ')}
+              </p>
+              <p class="small measure mt-3 text-steel">{p.data.summary}</p>
+              <div class="actions mt-4">
+                {p.data.demo && (
+                  <a href={p.data.demo} class="link" target="_blank" rel="noopener noreferrer">
+                    live demo
+                  </a>
+                )}
+                <a href={`/projects/${p.id}/`} class="link">
+                  case study
+                </a>
+                {p.data.repo && (
+                  <a href={p.data.repo} class="link" target="_blank" rel="noopener noreferrer">
+                    repo
+                  </a>
+                )}
+                {p.data.sourceNote && <span class="text-steel">{p.data.sourceNote}</span>}
+              </div>
             </div>
           </div>
         </article>
@@ -278,39 +332,26 @@ const isPortrait = (g: { width: number; height: number }[]) =>
     </div>
 
     {
-      secondary.map((s, i) => (
+      ledger.map((s, i) => (
         <div class="row border-t border-line py-6">
           <div class="pb-2 lg:pb-0">
-            <p class="idx" aria-hidden="true">{pad(projects.length + i + 1)}</p>
+            <p class="idx" aria-hidden="true">{pad(lead.length + more.length + i + 1)}</p>
           </div>
           <div class="col">
-            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <h3 class="section-h">{s.name}</h3>
-              {s.metrics &&
-                s.metrics.map((m) => (
-                  <p class="mono">
-                    <span class="fig">{m.value}</span>{' '}
-                    <span class="text-steel">{m.unit}</span>
-                  </p>
-                ))}
-            </div>
+            <h3 class="section-h">{s.name}</h3>
             <p class="mono mt-2 text-steel">{s.tech}</p>
             <p class="small measure mt-3 text-steel">{s.blurb}</p>
             <div class="actions mt-4">
-              {s.links.length ? (
-                s.links.map((l) => (
-                  <a
-                    href={l.href}
-                    class="link"
-                    target={l.href.startsWith('http') ? '_blank' : undefined}
-                    rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  >
-                    {l.label}
-                  </a>
-                ))
-              ) : (
-                <span class="text-steel">write-up on request</span>
-              )}
+              {s.links.map((l) => (
+                <a
+                  href={l.href}
+                  class="link"
+                  target={external(l.href) ? '_blank' : undefined}
+                  rel={external(l.href) ? 'noopener noreferrer' : undefined}
+                >
+                  {l.label}
+                </a>
+              ))}
             </div>
           </div>
         </div>

@@ -311,6 +311,107 @@ summary:focus-visible,
   max-width: var(--measure-micro);
 }
 
+/* ---------- hero ---------------------------------------------------- */
+
+/* the headline identity: a mono caps label in ink, set directly over the
+   display line it introduces */
+.identity {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* prose on the text measure, the paid work as a narrow readout beside it —
+   the hero's own small rail of facts. Stacks below 64rem. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+@media (min-width: 64rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+}
+
+.jobs {
+  border-top: 1px solid var(--color-rule);
+  padding-top: 0.75rem;
+  max-width: var(--measure-small);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.job {
+  padding-block: 0.875rem;
+}
+.job + .job {
+  border-top: 1px solid var(--color-line);
+}
+
+/* ---------- readout: evidence set as text ----------------------------- */
+
+.readout {
+  border: 1px solid var(--color-rule);
+  background: var(--color-panel);
+}
+.readout > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.125rem;
+  padding: 0.875rem 1.25rem;
+}
+.readout > div + div {
+  border-top: 1px solid var(--color-line);
+}
+@media (min-width: 40rem) {
+  .readout > div {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+
+/* ---------- second tier: a small evidence frame beside the entry ------ */
+
+.second {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 48rem) {
+  .second {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 2.5rem;
+  }
+  .second-fig {
+    order: 2;
+  }
+}
+.second-fig {
+  max-width: 15rem;
+}
+.thumb {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 1rem 1.125rem;
+  color: var(--color-steel);
+}
+.plate p:first-child {
+  color: var(--color-ink);
+  font-weight: 500;
+  margin-bottom: auto;
+}
+
 /* ---------- status -------------------------------------------------- */
 
 .dot-live {
