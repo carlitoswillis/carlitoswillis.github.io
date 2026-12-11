@@ -5,9 +5,8 @@ status: ON HARDWARE
 statusDetail: custom DSP running on the real device
 live: false
 stack: [Blackfin assembly, Python, GNU bfin toolchain, op1repacker]
+sourceNote: source private
 summary: I wanted to understand how the original OP-1 synthesizer actually works under the hood. That turned into mapping Teenage Engineering's closed Blackfin firmware, learning its assembly, and eventually writing an oscillator that runs on the hardware itself — every modification byte-verified before flashing, so the original firmware can always be restored.
-order: 5
-featured: false
 ---
 
 ## The problem
@@ -42,5 +41,4 @@ device sees a build. Everything is reversible or it doesn't ship.
 ## Why there's no repo link
 
 The firmware work stays in a private repository — no copyrighted firmware gets
-redistributed. This writeup is the public artifact; a device recording of the
-custom engine is coming to this page.
+redistributed. This write-up is the public artifact.

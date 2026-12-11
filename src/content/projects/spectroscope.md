@@ -15,9 +15,8 @@ gallery:
     alt: The same six-instrument console in the TVA livery, an aged-paper chassis with a burnt-orange wordmark.
     width: 940
     height: 900
-galleryCaption: "Four film-grade liveries share the same console — every colour and detail changes, none is a tint of another."
+galleryCaption: "Two liveries on the same console — every colour and detail changes; neither is a tint of the other."
 summary: An audio analysis console — waveform, spectrogram, spectrum, stereo field, loudness chart, oscilloscope — that runs as an Audio Unit or VST3 inside Ableton, or as a standalone macOS app listening to an input device. It measures and never changes the audio, so it can sit anywhere in a chain.
-order: 3
 ---
 
 ## What it is
