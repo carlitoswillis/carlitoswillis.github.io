@@ -1,17 +1,20 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { ordinals, pad } from '../../data/record';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
+  const orphans = projects.filter((p) => !ordinals.has(p.id)).map((p) => p.id);
+  if (orphans.length) throw new Error(`case studies missing from src/data/record.ts: ${orphans.join(', ')}`);
   return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
 }
 
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
-const index = String(d.order).padStart(2, '0');
-const hasLinks = Boolean(d.demo || d.repo);
+const index = pad(ordinals.get(project.id)!);
+const hasLinks = Boolean(d.demo || d.repo || d.sourceNote);
 const portraitGallery = d.gallery?.every((g) => g.height > g.width) ?? false;
 ---
 
@@ -36,7 +39,7 @@ const portraitGallery = d.gallery?.every((g) => g.height > g.width) ?? false;
           </p>
           {d.domain.split('·').map((part) => <p class="text-steel uppercase">{part.trim()}</p>)}
         </div>
-        <div class="mono mt-4 space-y-1 border-t border-line pt-4 text-steel lg:mt-6 lg:pt-5">
+        <div class="mono mt-4 space-y-1 border-t border-line pt-4 text-steel [overflow-wrap:anywhere] lg:mt-6 lg:pt-5">
           {d.stack.map((s) => <p>{s}</p>)}
         </div>
         {hasLinks && (
@@ -51,6 +54,7 @@ const portraitGallery = d.gallery?.every((g) => g.height > g.width) ?? false;
                 repo
               </a>
             )}
+            {d.sourceNote && <span class="text-steel">{d.sourceNote}</span>}
           </div>
         )}
       </aside>
@@ -74,11 +78,7 @@ const portraitGallery = d.gallery?.every((g) => g.height > g.width) ?? false;
                 src={d.video}
                 aria-label={d.videoAlt}
               />
-              {!d.videoControls && (
-                <figcaption class="caption mt-3">
-                  The live demo, rewound: dragging the scrubber re-renders the board as it was.
-                </figcaption>
-              )}
+              {d.videoCaption && <figcaption class="caption mt-3">{d.videoCaption}</figcaption>}
             </figure>
           )
         }
@@ -86,7 +86,7 @@ const portraitGallery = d.gallery?.every((g) => g.height > g.width) ?? false;
         {
           d.gallery && (
             <figure class="mt-10">
-              <div class:list={['grid grid-cols-1 gap-5 md:grid-cols-2', portraitGallery && 'measure']}>
+              <div class:list={['grid grid-cols-1 gap-5', d.gallery.length > 1 && 'md:grid-cols-2', portraitGallery && 'measure']}>
                 {d.gallery.map((g) => (
                   <img
                     src={g.src}

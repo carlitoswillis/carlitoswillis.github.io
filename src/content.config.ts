@@ -16,13 +16,14 @@ const projects = defineCollection({
     poster: z.string().optional(),
     videoAlt: z.string().optional(),
     videoControls: z.boolean().default(false),
+    videoCaption: z.string().optional(),
     gallery: z
       .array(z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() }))
       .optional(),
     galleryCaption: z.string().optional(),
     summary: z.string(),
-    order: z.number(),
-    featured: z.boolean().default(true),
+    /* what the rail says when there is no repo or demo to link */
+    sourceNote: z.string().optional(),
   }),
 });
 

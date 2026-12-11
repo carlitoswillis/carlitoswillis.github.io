@@ -11,7 +11,6 @@ poster: /media/ableton-library.jpg
 videoAlt: Screen recording of the app — orbiting the 3D similarity map colored by cluster, tempo, and artist, filtering the library by name and BPM range while a preview plays, then opening a project's track and device list.
 videoControls: true
 summary: After years of making music I'd accumulated hundreds of Ableton projects that were effectively unsearchable. This tool indexes them straight from disk — no SDK, no cloud — so I can search by tempo, plugin, sample, or artist without opening Live, preview sets as waveforms, and explore related projects through a 3D similarity visualization.
-order: 2
 ---
 
 ## The problem

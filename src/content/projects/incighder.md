@@ -7,8 +7,6 @@ live: true
 stack: [Next.js, TypeScript, Python, Flask, MySQL, Gemini 2.5 Flash]
 demo: https://incighder.vercel.app
 summary: An artist-scouting tool built around one question that turned out to be the hard part — are these accounts actually the same artist? Search-backed discovery finds candidate profiles across six platforms, Gemini verifies the ambiguous ones, and patient scraping turns the metrics into growth history and a single cross-platform traction score.
-order: 4
-featured: false
 ---
 
 **<a href="https://incighder.vercel.app" target="_blank" rel="noopener noreferrer">See it live</a>** — browsing the
