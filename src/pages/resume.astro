@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { IDENTITY } from '../data/identity';
 import { getCollection } from 'astro:content';
 // One source of truth: ../autojob/profile/resume.json, published here by
 // `npm run site:sync` in that repo as src/data/resume.public.json (phone
@@ -32,7 +33,7 @@ const subtitle = [title, c.location].filter(Boolean).join(' \u00b7 ');
 
 <Base
   title="Resume — Carlitos Willis"
-  description="Resume of Carlitos Willis, software engineer in Los Angeles: full-stack growth engineering at Gusto, independent consulting, and systems projects in TypeScript and Rust."
+  description={`Resume of Carlitos Willis — ${IDENTITY.toLowerCase()}. Los Angeles. Growth engineering at Gusto, independent work since 2023, and systems projects in TypeScript, Kotlin and Rust.`}
 >
   <div class="wrap spine">
     <!-- ========== MASTHEAD ========== -->
