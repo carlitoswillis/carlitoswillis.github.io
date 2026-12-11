@@ -25,7 +25,7 @@
     },
     {
       "label": "Technologies & Frameworks",
-      "items": "React, Next.js, Ruby on Rails, Node.js, Express, Flask, aiohttp, Astro, Tailwind, Amplitude, Optimizely, Playwright, Jest, pytest, PostgreSQL, MySQL (TiDB), SQLite, Litestream, Docker, Vercel, Render, Git, GitHub Actions, MCP, Claude Code"
+      "items": "React, Next.js, Ruby on Rails, Node.js, Express, Flask, Astro, Tailwind, Amplitude, Optimizely, Playwright, Jest, PostgreSQL, MySQL (TiDB), SQLite, Litestream, Docker, Vercel, Render, Git, GitHub Actions, MCP, Claude Code"
     }
   ],
   "experience": [
@@ -127,15 +127,6 @@
       "bullets": [
         "Fire OS bars third-party launchers from the Home button, so an accessibility service detects Amazon's home and redirects; uninstall reverses each changed setting and diffs against a pre-install snapshot.",
         "Network layer refuses any host off a three-host allowlist, follows no redirects, and caps responses at 4 MB; 903 JVM unit tests pass."
-      ]
-    },
-    {
-      "name": "Termdeck",
-      "detail": "Mirrors iTerm2 sessions to a phone over Tailscale",
-      "tech": "Python, aiohttp, iTerm2 Python API, WebSockets, Tailscale, pytest",
-      "bullets": [
-        "Binds only to loopback and the Tailscale interface and checks Host and Origin headers against them to block DNS rebinding; passwords are stored as salted PBKDF2 hashes.",
-        "Read-only share links are random tokens under one /s prefix, the only path Tailscale Funnel publishes; stopping a share closes every viewer. 224 pytest tests pass."
       ]
     },
     {
