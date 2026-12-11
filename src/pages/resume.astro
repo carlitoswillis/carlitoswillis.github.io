@@ -27,7 +27,7 @@ const projects = resume.projects.map((p) => {
 // A role with a write-up on this site gets a link under its bullets, keyed by
 // org here so the synced résumé data stays untouched.
 const roleStudies = { gusto: { label: 'Growth experiments write-up', href: '/projects/experiments/' } };
-const { skills, experience, education, competencies = [], title } = resume;
+const { skills, experience, education, competencies = [], title, summary } = resume;
 const subtitle = [title, c.location].filter(Boolean).join(' \u00b7 ');
 ---
 
@@ -50,6 +50,7 @@ const subtitle = [title, c.location].filter(Boolean).join(' \u00b7 ');
           ))}
           <a href="/carlitos-willis-resume.pdf" class="link no-print" target="_blank" rel="noopener noreferrer">download PDF</a>
         </div>
+        {summary && <p class="lede measure mt-6">{summary}</p>}
       </div>
     </header>
 

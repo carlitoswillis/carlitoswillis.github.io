@@ -1,14 +1,15 @@
 {
   "name": "Carlitos Willis",
   "label": "Software Engineer 2026 Resume",
-  "title": "Full-Stack & Growth Engineer",
+  "title": "Full-Stack Engineer, Growth Experiments End to End",
+  "summary": "Full-stack engineer who takes growth experiments from idea to readout: dozens of A/B tests at Gusto in React, TypeScript, and Ruby on Rails. Since 2023, independent data pipelines and tested tools, built AI-assisted with Claude Code under a verification-first routine: plans before code, automated tests before release.",
   "competencies": [
     "A/B Testing & Experimentation",
     "React & TypeScript",
-    "Data Pipelines & Web Scraping",
-    "Internal Tooling & Automation",
-    "Cloud Deployment (AWS, Docker, Nginx)",
-    "AI-Assisted Development (Claude)"
+    "Data Pipelines & APIs",
+    "Event-Sourced & Realtime Apps",
+    "Deployment (Docker, Vercel, Render)",
+    "AI-Assisted Development (Claude Code)"
   ],
   "contact": {
     "location": "Los Angeles, CA",
@@ -20,24 +21,25 @@
   "skills": [
     {
       "label": "Languages",
-      "items": "JavaScript (ES5/ES6), CSS3, HTML5, Ruby, TypeScript, Python, Rust, SQL"
+      "items": "TypeScript, JavaScript, Python, Ruby, SQL, Kotlin, Rust, HTML, CSS"
     },
     {
       "label": "Technologies & Frameworks",
-      "items": "React, Next.js, Ruby on Rails, Node, Express, Amplitude, Optimizely, Selenium, Playwright, Jest, Postgres, MySQL, SQLite, Mongo, AWS CLI/EC2, Docker, Vercel, Render, Git, GitHub Actions, Webpack, Styled-Components, Datadog, Postman, MCP, Claude"
+      "items": "React, Next.js, Ruby on Rails, Node.js, Express, Flask, aiohttp, Astro, Tailwind, Amplitude, Optimizely, Playwright, Jest, pytest, PostgreSQL, MySQL (TiDB), SQLite, Litestream, Docker, Vercel, Render, Git, GitHub Actions, MCP, Claude Code"
     }
   ],
   "experience": [
     {
-      "title": "Independent Software Engineer & Consultant",
+      "title": "Independent Software Engineer",
       "org": "",
       "location": "Los Angeles, CA",
-      "dates": "November 2023 – Present",
+      "dates": "Nov 2023 – Present",
       "bullets": [
-        "Built data aggregation tools in Python and Node.js to track audience growth and engagement across Spotify, TikTok, and YouTube, consolidating data into PostgreSQL.",
-        "Developed Selenium-based web scrapers and API integrations to ingest 5K–20K+ data points daily, normalizing inconsistent schemas across platforms.",
-        "Designed automated data pipelines to process streaming and social data, generating growth signals used to evaluate dozens of emerging recording artists.",
-        "Turned pipeline output into audience-targeting, engagement, and release-planning decisions for music-industry stakeholders."
+        "Working independently for the music industry, chose daily cache-first collection over manual exports, with a 24-hour cache and per-host throttling; running daily since June 2026 across 15 artists and about 3,200 dated snapshots.",
+        "Built data aggregation tools in Python and Node.js to track audience growth and engagement across Spotify, TikTok, and YouTube, first on PostgreSQL with headless-browser collection, then rebuilt on TiDB with plain HTTP and official APIs.",
+        "Built collectors on official APIs and public pages that normalize inconsistent schemas across six platforms into daily per-artist snapshots.",
+        "Registered one 17-tool registry that serves both an in-app assistant and an MCP endpoint, so a Claude client can query the same pipeline data with an as-of date on every number.",
+        "Separately, built the live website for a Southern California contractor (armak.tech, below), unrelated to the music work."
       ]
     },
     {
@@ -46,8 +48,8 @@
       "location": "Los Angeles, CA",
       "dates": "Oct 2021 – Oct 2023",
       "bullets": [
-        "Designed and executed dozens of A/B tests with React, TypeScript, and Ruby on Rails — nine in just six months — helping drive a 15.5% increase in Visit-to-Lead CvR and a 5.8% YoY increase in Direct 30-day Lead-to-Join CvR.",
-        "Led the redesign of the experiment tracker and built an in-house testing hub, cutting experiment setup time 40–60% and increasing process transparency.",
+        "Designed and executed dozens of A/B tests with React, TypeScript, and Ruby on Rails — nine in just six months, the most on the team — helping drive a 15.5% increase in Visit-to-Lead CvR and a 5.8% YoY increase in Direct 30-day Lead-to-Join CvR.",
+        "Rebuilt the team's experiment brief template and tracker, cutting experiment setup time an estimated 40–60%, drove team-wide adoption of a shared experimentation hub, and built an experiment simulator for previewing any live variant of gusto.com; nominated for an internal builder award.",
         "Owned the off-hours Schedule-a-Call experiment, a 10% relative increase in payrolls run over control."
       ]
     },
@@ -91,21 +93,12 @@
   "projects": [
     {
       "name": "Working Memory",
-      "detail": "Event-sourced task board you can rewind to any past state",
-      "tech": "Next.js, TypeScript, React, SQLite (better-sqlite3), Litestream, Backblaze B2, Docker, dnd-kit, Tailwind",
+      "detail": "Task board that keeps every change, so you can replay it at any past moment",
+      "tech": "Next.js 14, React 18, TypeScript, SQLite (better-sqlite3), SSE, Web Push, Litestream, Backblaze B2, Docker, Render",
       "link": "https://workingmemory.onrender.com",
       "bullets": [
-        "Built an append-only, event-sourced task board where every edit, move, and completion is journaled by SQLite triggers, so the board's full state is reconstructable at any past moment, with multi-account isolation enforced at the query layer. Built with AI coding agents under a verification-first workflow: plans before code, a 243-check test suite before release.",
-        "Deployed on Render with a self-healing durability pipeline: Litestream streams the database to Backblaze B2 and restores it on every boot (each deploy doubles as a restore drill), backed by daily automated pulls to local storage and an uptime worker that eliminates cold-start churn."
-      ]
-    },
-    {
-      "name": "armak.tech",
-      "detail": "Production website for a Southern California low-voltage & networking firm",
-      "tech": "Vite, EJS, Vanilla JS, HTML Canvas, Web3Forms",
-      "link": "https://armak.tech",
-      "bullets": [
-        "Shipped the live production site for a real contractor: a static Vite + EJS build with hand-written HTML Canvas animations lazy-loaded per viewport, a backend-less Web3Forms lead form, and full Open Graph/SEO metadata — cutting Largest Contentful Paint ~90% with WebP heroes, preload, and fetchpriority."
+        "Chose database triggers over app-code logging: every edit lands in an append-only event log, and the scrubber replays the board at any past moment. 816 checks across 26 test suites pass.",
+        "Built a separate phone shell over the same server actions, with Web Push and shared boards that sync in about a second over SSE; Litestream restores the database from Backblaze B2 on every boot."
       ]
     },
     {
@@ -114,25 +107,35 @@
       "tech": "Next.js 15, React 19, TypeScript, Python (Flask), TiDB Cloud Serverless (MySQL), Spotify / YouTube Data APIs, SSE, MCP",
       "link": "https://incighder.vercel.app",
       "bullets": [
-        "Collects artist metrics across seven platforms into per-artist snapshots in TiDB Cloud Serverless, scoring each on a 0–100 Traction index and a separate Trajectory dial from median weekly change — official APIs where they exist, public pages otherwise, throttled per host with a 24h cache.",
-        "Registers one 17-tool agent registry that backs both an in-app chat/voice assistant over SSE and an MCP server endpoint, kept live by a self-healing watchdog that health-probes the stack end to end every 20s and auto-restarts and republishes the tunnel — a kill -9 on the tunnel republished in 15s with the site back in 33s."
+        "Collects six platforms automatically, plus X by manual entry, into account-keyed daily snapshots in TiDB Cloud Serverless; a platform that fails is skipped and retried, never blocking the rest.",
+        "Scores each artist on a 0–100 Traction index and a separate Trajectory dial driven by median weekly change, behind one 17-tool registry; a read-only token exposes 13 of the 17."
       ]
     },
     {
-      "name": "Expert",
-      "detail": "Personal-knowledge tool that makes everything you've read searchable by content",
-      "tech": "React, Node.js, Express, JSON store (MySQL optional), MuPDF + Tesseract.js (WASM OCR)",
-      "link": "https://github.com/carlitoswillis/expert",
+      "name": "FireHome",
+      "detail": "Ad-free home screen for a Fire TV, fully reversible",
+      "tech": "Kotlin, Android Views, Android accessibility service, ADB, Gradle, kotlin.test, Make",
       "bullets": [
-        "Captures documents and makes them searchable by content — detecting image-only scans and running a background WASM OCR pipeline (MuPDF page rasterization feeding a pooled Tesseract.js) so even text-less PDFs become searchable — turning a scattered pile of PDFs into one queryable research collection, with cross-source synthesis as the next arc."
+        "Fire OS bars third-party launchers from the Home button, so an accessibility service detects Amazon's home and redirects; uninstall reverses each changed setting and diffs against a pre-install snapshot.",
+        "Network layer refuses any host off a three-host allowlist, follows no redirects, and caps responses at 4 MB; 903 JVM unit tests pass."
       ]
     },
     {
-      "name": "Ezzy Shop",
-      "detail": "E-commerce product service split into independently-scaled microservices",
-      "tech": "AWS EC2, Nginx, Redis, PostgreSQL, Node.js, Express, React, Docker, K6, Loader.io",
+      "name": "Termdeck",
+      "detail": "Mirrors iTerm2 sessions to a phone over Tailscale",
+      "tech": "Python, aiohttp, iTerm2 Python API, WebSockets, Tailscale, pytest",
       "bullets": [
-        "Boosted load capacity from 200 to 800 requests/sec and cut server response time from 230ms to 70ms by load-balancing 5 AWS EC2 instances behind Nginx with Redis caching and remedying database-schema bottlenecks."
+        "Binds only to loopback and the Tailscale interface and checks Host and Origin headers against them to block DNS rebinding; passwords are stored as salted PBKDF2 hashes.",
+        "Read-only share links are random tokens under one /s prefix, the only path Tailscale Funnel publishes; stopping a share closes every viewer. 224 pytest tests pass."
+      ]
+    },
+    {
+      "name": "armak.tech",
+      "detail": "Production website for a Southern California low-voltage & networking firm",
+      "tech": "Astro, Vite, EJS, Vanilla JS, HTML Canvas, Web3Forms, Vercel",
+      "link": "https://armak.tech",
+      "bullets": [
+        "Took over a live site from an inherited design export: split a 1,807-line script into 13 modules and lazy-loaded Canvas animations per viewport, cutting Largest Contentful Paint ~90% with WebP heroes, preload, and fetchpriority."
       ]
     },
     {
@@ -141,8 +144,7 @@
       "tech": "Rust, Tauri, TypeScript, React, SQLite (FTS5), Python",
       "link": "https://github.com/carlitoswillis/ableton-library",
       "bullets": [
-        "Streaming-parses gzipped Ableton .als XML straight off disk to index tempo, devices, tracks, and samples across 2,379 sets in 1,586 projects (Live 9.5–11.3.43), so search and a 3D similarity 'galaxy' (shared samples/devices, tempo, artist prior) run with no Live install, via a 6-crate Rust/Tauri 2 workspace over a local SQLite FTS5 index.",
-        "Renders per-set audio previews from four prioritized sources — existing bounces on disk, a second Live install driven by macOS UI automation, a planned headless render, and an explicitly-labeled approximate 'sketch' renderer as fallback."
+        "Streaming-parses gzipped Ableton .als XML straight off disk into a SQLite FTS5 index, so search needs no Live install; 2,379 sets in 1,586 projects, in a 6-crate Rust/Tauri 2 workspace."
       ]
     }
   ]
