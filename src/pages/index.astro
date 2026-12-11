@@ -59,9 +59,9 @@ const external = (href: string) => href.startsWith('http');
       <p class="idx hidden lg:block lg:self-end" aria-hidden="true">00</p>
       <div>
         <p class="mono small prompt text-steel">
-          <span class="text-signal">$</span> currently: building a weekly watch list into my TV's
-          home screen, checking OP-1 firmware builds in an emulator, syncing a film log to the TV
-          every day
+          <span class="text-signal">$</span> currently: building an app that turns talking into a
+          book and reads it back in a local voice, adding a weekly watch list to my TV's home
+          screen, checking OP-1 firmware builds in an emulator
         </p>
         <p class="identity mt-8">{IDENTITY}</p>
         <h1 class="display mt-3">I build systems that show their work.</h1>
@@ -70,8 +70,8 @@ const external = (href: string) => href.startsWith('http');
           <div class="measure">
             <p class="lede">
               Most of my projects start with a question I can't let go. Lately that's meant a task
-              board that keeps its own history, a home screen for my TV, and a way to reach my
-              Mac's terminals from my phone. Every project here includes working software, source
+              board that keeps its own history, a way to write a book by talking, and a home
+              screen for my TV. Every project here includes working software, source
               code, or a write-up of how it works.
             </p>
             <p class="small measure-small mt-5 text-steel">
@@ -196,6 +196,17 @@ const external = (href: string) => href.startsWith('http');
                 poster={p.data.poster}
                 src={p.data.video}
                 aria-label={p.data.videoAlt}
+              />
+            )}
+            {p.data.still && (
+              <img
+                src={p.data.still.src}
+                alt={p.data.still.alt}
+                width={p.data.still.width}
+                height={p.data.still.height}
+                loading="lazy"
+                decoding="async"
+                class="evidence mt-8"
               />
             )}
             {p.data.gallery && (
