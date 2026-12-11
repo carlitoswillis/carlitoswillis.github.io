@@ -20,11 +20,17 @@ const dist = resolve(distArg);
 const out = resolve(outArg);
 const port = Number(portArg);
 
-const PAGES = [
+const ALL_PAGES = [
   ['index', '/'],
   ['working-memory', '/projects/working-memory/'],
+  ['firehome', '/projects/firehome/'],
+  ['termdeck', '/projects/termdeck/'],
+  ['gloop', '/projects/gloop/'],
   ['resume', '/resume/'],
 ];
+// SHOOT_PAGES=index,gloop narrows the run to those names
+const only = process.env.SHOOT_PAGES?.split(',').filter(Boolean);
+const PAGES = only ? ALL_PAGES.filter(([n]) => only.includes(n)) : ALL_PAGES;
 
 const VIEWPORTS = [
   ['1440x900', 1440, 900],
