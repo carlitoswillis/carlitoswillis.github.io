@@ -17,6 +17,8 @@ const projects = defineCollection({
     videoAlt: z.string().optional(),
     videoControls: z.boolean().default(false),
     videoCaption: z.string().optional(),
+    /* one landscape screenshot shown full width before the gallery */
+    still: z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() }).optional(),
     gallery: z
       .array(z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() }))
       .optional(),
