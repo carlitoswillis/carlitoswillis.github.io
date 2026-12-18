@@ -78,6 +78,14 @@ export const second: Second[] = [
       alt: 'A gloop board mid-game: soft blobs piled in the tub, a blue one just formed by a merge.',
     },
   },
+  {
+    slug: 'clove',
+    thumb: {
+      src: '/media/clove-demo.png',
+      alt: 'A staged iMessage thread with Clove, not a real chat: questions about a made-up repo and the assistant’s short answers.',
+      position: 'center top',
+    },
+  },
 ];
 
 export const ledger: LedgerEntry[] = [
