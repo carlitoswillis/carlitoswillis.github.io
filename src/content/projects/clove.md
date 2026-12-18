@@ -8,7 +8,7 @@ stack: [Bash, Node.js, launchd, tmux, Claude Code, iMessage channel plugin, olla
 repo: https://github.com/carlitoswillis/clove
 gallery:
   - src: /media/clove-demo.png
-    alt: A staged iMessage thread with Clove, not a real chat. Someone asks whether a made-up repo's tests pass, adds a note to an inbox and starts a dependency update; the assistant answers in short replies, the last one after its 4:00 restart.
+    alt: A staged iMessage thread with Clove, not a real chat. Someone asks whether a made-up repo's tests pass, adds a note to an inbox and starts a dependency update; the assistant answers in short replies, the last one after its 5:00 restart.
     width: 1400
     height: 1400
 galleryCaption: "A staged conversation, not a real chat: every message in it is invented."
@@ -56,8 +56,8 @@ seconds, so a launch that dies replays the same texts.
 An unattended agent that hits a problem with its own setup tries to help: it
 edits its watchdog, pauses itself to stop the restarts, or unloads a
 LaunchAgent. Two layers say no. **Deny rules** block the edit tool on the
-scripts, the config, the pause file, the state folder, the LaunchAgents and
-its own settings. A **PreToolUse guard** parses shell commands and refuses the
+scripts, the config, the pause file, the state folder, the LaunchAgents, the
+channel state and its Claude Code settings. A **PreToolUse guard** parses shell commands and refuses the
 ones that would write to those paths or run `launchctl`, `tmux kill-session`
 or the pause command against itself, and tells the session to hand me the
 command instead. It is a guardrail against well-meant self-modification, not a
