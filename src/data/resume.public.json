@@ -104,10 +104,10 @@
     {
       "name": "Bookwriter",
       "detail": "Web app for writing a book by talking, with on-device transcription and read-aloud",
-      "tech": "Next.js, TypeScript, SQLite (better-sqlite3), mlx-whisper, Server-Sent Events, Kokoro + Chatterbox (local TTS), ffmpeg",
+      "tech": "Next.js, TypeScript, SQLite (better-sqlite3), mlx-whisper, transformers.js, Server-Sent Events, Kokoro + Chatterbox (local TTS), ffmpeg",
       "bullets": [
-        "Recordings are transcribed on the Mac by Whisper (mlx-whisper) and split into paragraphs at pauses over 1.5 seconds; each paragraph keeps its timestamps, so it replays the recording from that moment. No cloud AI.",
-        "Caches read-aloud audio per sentence, so a one-word fix re-voices about one sentence; stale saves are refused with Keep mine / Use theirs / See both; SSE events carry ids only. 470 tests pass."
+        "Recordings are transcribed by Whisper on the Mac (mlx-whisper) or in the writer's browser (transformers.js, WebGPU or WebAssembly) and split into paragraphs at pauses over 1.5 seconds; each paragraph replays the recording from that moment. No cloud AI.",
+        "Caches read-aloud audio per sentence, so a one-word fix re-voices about one sentence; stale saves are refused with Keep mine / Use theirs / See both; SSE events carry ids only. 62 test files."
       ]
     },
     {
