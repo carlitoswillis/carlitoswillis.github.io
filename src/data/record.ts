@@ -90,7 +90,7 @@ export const second: Second[] = [
     slug: 'docket',
     thumb: {
       src: '/media/docket-phone-light.png',
-      alt: 'Docket on a phone: an invented list of short items grouped by topic, marked as mine or Claude’s.',
+      alt: 'Docket on a phone: invented conversations, each with a short list of items marked as mine or Claude’s.',
       position: 'center top',
     },
   },
