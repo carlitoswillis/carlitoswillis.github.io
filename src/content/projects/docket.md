@@ -8,7 +8,7 @@ stack: [Node.js (no dependencies), Claude Code hooks and mod, Vanilla JS, Server
 repo: https://github.com/carlitoswillis/docket
 gallery:
   - src: /media/docket-phone-light.png
-    alt: Docket on a phone in light mode, with invented conversations. Under Now, a card for a garden plan has an unanswered question, an item in progress and a finished one, and a card for a kitchen refit has an answered question and a finished item. Under History, earlier conversations take one row each.
+    alt: Docket on a phone in light mode, with invented conversations. Under Now, a card for a garden plan has an unanswered question, an item in progress with a comment under it and a finished one, and a card for a kitchen refit has an answered question and a finished item. Under History, earlier conversations take one row each.
     width: 750
     height: 1624
   - src: /media/docket-phone-dark.png
@@ -38,7 +38,8 @@ editable, and resuming a conversation makes its docket live again.
 
 Some items are questions only I can answer. I answer in one line under the
 question, and that makes it Claude's move. The item stays open until Claude has
-acted on it.
+acted on it. Any other item takes a one-line comment, which Claude is told about
+but which changes neither its owner nor its state.
 
 ## Three ways in
 
@@ -62,9 +63,10 @@ the mouse:
 
 The web panel is a single page, laid out for a phone first, with live
 conversations under Now and past ones under History. It can show everything,
-only my items or only Claude's, and it updates as the files change. It has no
-login: it answers the machine it runs on, the local network and a Tailscale
-network, and refuses other addresses.
+only my items or only Claude's, and it updates as the files change, catching up
+after my phone has slept or the server has restarted. It has no login: it
+answers the machine it runs on, the local network and a Tailscale network, and
+refuses other addresses.
 
 ## Telling the agent
 
@@ -76,8 +78,8 @@ off for a conversation.
 
 ## The limits
 
-An item is at most 60 characters, an answer 120, and a docket holds seven open
-items. Going over is refused, and the message says how much to cut or suggests
+An item is at most 60 characters, an answer or comment 120, and a docket holds
+seven open items. Going over is refused, and the message says how much to cut or suggests
 an item to finish or drop first. Agents write long when nothing stops them, and
 a list I have to scroll is one I stop reading. Due dates, priorities and tags
 are left out for the same reason.
@@ -109,10 +111,10 @@ saving an old copy over a newer file still replaces it.
 
 ## Tests
 
-69 tests run on Node's built-in runner: 38 for the store, 16 for the command
-line, 12 for the web server and 3 for moving the old single list over. In one,
+82 tests run on Node's built-in runner: 42 for the store, 17 for the command
+line, 20 for the web panel and 3 for moving the old single list over. In one,
 20 processes add to the same docket at once, each finishing its item to stay
 under the limit, and all 20 are there with different ids. Another repeats that
-with a lock left behind by a dead process. The pane has 9 more tests, run by
+with a lock left behind by a dead process. The pane has 14 more tests, run by
 Claude Code's mod test runner against a stand-in for the command. None of them
 drives the web page in a browser.
