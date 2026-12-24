@@ -86,6 +86,14 @@ export const second: Second[] = [
       position: 'center top',
     },
   },
+  {
+    slug: 'docket',
+    thumb: {
+      src: '/media/docket-phone-light.png',
+      alt: 'Docket on a phone: an invented list of short items grouped by topic, marked as mine or Claude’s.',
+      position: 'center top',
+    },
+  },
 ];
 
 export const ledger: LedgerEntry[] = [
